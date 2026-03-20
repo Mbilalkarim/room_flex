@@ -1,0 +1,2724 @@
+{
+  "info": {
+    "_postman_id": "82a74af4-e31c-4763-a070-a276bf536dc2",
+    "name": "Property SaaS API",
+    "description": "Full API collection — Auth + v1 Property Resources (buildings, floors, flats, rooms, complaints, facilities, renters).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52759080"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"tenant_name\": \"{{tenant_name}}\",\n  \"device_name\": \"postman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Tenant-aware login. Stores token automatically."
+          },
+          "response": [
+            {
+              "name": "Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"tenant_name\": \"{{tenant_name}}\",\n  \"device_name\": \"postman\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/api/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 13:41:02 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "229"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=qsHkZmi%2F8jn4wpTWlXwADBHoY%2FDCIgxmJJMoR13LGzPOccsOjEnKIrAqHsajUAwMsQDaVoFXzR%2BBAE5apcMDD1YCsq7dkNfG8adW5dNqi4F67uXujLk%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df521cd59184b79-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"Login successful\",\n    \"data\": {\n        \"user\": {\n            \"id\": 1,\n            \"name\": \"Admin\",\n            \"email\": \"admin@admin.com\",\n            \"tenant_id\": 1,\n            \"tenant_name\": \"Admin\",\n            \"tenant_domain\": \"admin.leasio.app\",\n            \"roles\": [\n                \"Tenant\"\n            ],\n            \"permissions\": []\n        },\n        \"token\": \"7|i2VYz67Xw2PChP2D9Deay1dO8pVn7dz4kknzdsknf0d52974\",\n        \"token_type\": \"Bearer\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            },
+            "description": "Revoke current Sanctum token."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Buildings",
+      "item": [
+        {
+          "name": "List Buildings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "buildings"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15",
+                  "description": "Items per page (default 15)"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Filter by name or address",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "description": "active | inactive",
+                  "disabled": true
+                },
+                {
+                  "key": "property_type",
+                  "value": "residential",
+                  "description": "e.g. residential, commercial",
+                  "disabled": true
+                },
+                {
+                  "key": "structure_type",
+                  "value": "multi_unit",
+                  "description": "single_unit | multi_unit | room_based",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all buildings for the current tenant with optional filters."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/buildings?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "buildings"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15",
+                      "description": "Items per page (default 15)"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Filter by name or address",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "active",
+                      "description": "active | inactive",
+                      "disabled": true
+                    },
+                    {
+                      "key": "property_type",
+                      "value": "residential",
+                      "description": "e.g. residential, commercial",
+                      "disabled": true
+                    },
+                    {
+                      "key": "structure_type",
+                      "value": "multi_unit",
+                      "description": "single_unit | multi_unit | room_based",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 13:41:57 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "711"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=jahCyj%2BsZiSi%2BLsma9y%2BhrcyE13g3bYFCQISFAS0FOo%2BJGBCIX%2F%2FBsAuhV%2F%2BkCNI5shjZtHhm%2B0QlqbWUgBOzZSP538gQjRXCj2NC1%2Fx2dnP87Ia%2B%2FE%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df523249e854b79-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 8,\n                \"tenant_id\": 1,\n                \"name\": \"A Quick Brown Fox\",\n                \"address\": \"Manama\",\n                \"latitude\": \"26.2232547\",\n                \"longitude\": \"50.5851214\",\n                \"number_of_floors\": 2,\n                \"total_floors\": 4,\n                \"description\": \"Manama\",\n                \"status\": \"active\",\n                \"rented_as_whole\": true,\n                \"property_type\": \"residential\",\n                \"property_class\": \"unclassified\",\n                \"structure_type\": \"multi_unit\",\n                \"has_floors\": true,\n                \"has_units\": true,\n                \"has_rooms\": false,\n                \"total_units\": null,\n                \"occupied_units\": 0,\n                \"rentable_area\": null,\n                \"zoning_classification\": null,\n                \"parking_spaces\": null,\n                \"base_rent\": null,\n                \"rent_period\": null,\n                \"amenities\": null,\n                \"year_built\": null,\n                \"year_renovated\": null,\n                \"management_notes\": null,\n                \"images\": null,\n                \"videos\": null,\n                \"created_at\": \"2025-12-08T13:29:00.000000Z\",\n                \"updated_at\": \"2026-03-09T00:51:17.000000Z\"\n            },\n            {\n                \"id\": 7,\n                \"tenant_id\": 1,\n                \"name\": \"Gulshan e Kareem\",\n                \"address\": \"2311/9 Mohallah Shanasaaz O/S Bohar Gate\",\n                \"latitude\": \"30.1942138\",\n                \"longitude\": \"71.4650816\",\n                \"number_of_floors\": null,\n                \"total_floors\": 4,\n                \"description\": null,\n                \"status\": \"active\",\n                \"rented_as_whole\": false,\n                \"property_type\": \"residential\",\n                \"property_class\": \"unclassified\",\n                \"structure_type\": \"multi_unit\",\n                \"has_floors\": true,\n                \"has_units\": true,\n                \"has_rooms\": false,\n                \"total_units\": null,\n                \"occupied_units\": 0,\n                \"rentable_area\": null,\n                \"zoning_classification\": null,\n                \"parking_spaces\": null,\n                \"base_rent\": null,\n                \"rent_period\": null,\n                \"amenities\": null,\n                \"year_built\": null,\n                \"year_renovated\": null,\n                \"management_notes\": null,\n                \"images\": null,\n                \"videos\": null,\n                \"created_at\": \"2025-11-30T17:58:39.000000Z\",\n                \"updated_at\": \"2025-12-08T14:49:00.000000Z\"\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/api/v1/buildings?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/buildings?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/buildings?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/buildings\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 2,\n        \"total\": 2\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Building",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "buildings",
+                "1"
+              ]
+            },
+            "description": "Get a single building with floor count and occupancy stats."
+          },
+          "response": [
+            {
+              "name": "404 no query",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/buildings/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "buildings",
+                    "1"
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 404
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 13:42:28 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "89"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=zD5b2GgA0%2B9gEaj2TXGtHX%2F4Mw1vPJj%2F8KqN%2F8a3tgw%2FuqIARaZA7YQlwZ8nT%2F5yuMIBdrQ4Qqq4V2W%2BE2VlOonUhWvKyzKNpQE6vUY%2BfVsJt%2BMJ16A%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df523e89be54b79-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"No query results for model [App\\\\Models\\\\Building] 1\"\n}"
+            },
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/buildings/8",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "buildings",
+                    "8"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 13:43:02 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "439"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Cbg7lW%2Bn0XP3dgLHJKkSVddj5o59tUD9ZfhYWnEQSnP4V9haTtV8hxRGLJrQSzgDF8YlOxb%2FrA6vZFfdyvmQr8ipSchKg5912F4arNogyWUSBXDcSPI%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df524bc6dbe4b79-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 8,\n        \"tenant_id\": 1,\n        \"name\": \"A Quick Brown Fox\",\n        \"address\": \"Manama\",\n        \"latitude\": \"26.2232547\",\n        \"longitude\": \"50.5851214\",\n        \"number_of_floors\": 2,\n        \"total_floors\": 4,\n        \"description\": \"Manama\",\n        \"status\": \"active\",\n        \"rented_as_whole\": true,\n        \"property_type\": \"residential\",\n        \"property_class\": \"unclassified\",\n        \"structure_type\": \"multi_unit\",\n        \"has_floors\": true,\n        \"has_units\": true,\n        \"has_rooms\": false,\n        \"total_units\": null,\n        \"occupied_units\": 0,\n        \"rentable_area\": null,\n        \"zoning_classification\": null,\n        \"parking_spaces\": null,\n        \"base_rent\": null,\n        \"rent_period\": null,\n        \"amenities\": null,\n        \"year_built\": null,\n        \"year_renovated\": null,\n        \"management_notes\": null,\n        \"images\": null,\n        \"videos\": null,\n        \"created_at\": \"2025-12-08T13:29:00.000000Z\",\n        \"updated_at\": \"2026-03-09T00:51:17.000000Z\",\n        \"floors\": [],\n        \"floors_count\": 0,\n        \"occupancy_rate\": 0,\n        \"vacancy_rate\": 100\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Building Floors",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/floors?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "buildings",
+                "1",
+                "floors"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "All floors that belong to this building."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/buildings/8/floors?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "buildings",
+                    "8",
+                    "floors"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "status",
+                      "value": "active",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 13:43:51 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "260"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=HFQPAl%2B6nETgGN1%2BNsa4o4keziwa0nmyVybV1bNY2yDdcNKUU2TkqNs3dsPcLgCiXftZ4VEFB4Cohv5%2B8ho5kHL1JtumlxGG0VnhxVTVLtukU9%2BaNKs%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df525ee292f4b79-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [],\n        \"first_page_url\": \"https://leasio.app/api/v1/buildings/8/floors?page=1\",\n        \"from\": null,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/buildings/8/floors?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/buildings/8/floors?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/buildings/8/floors\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": null,\n        \"total\": 0\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Building Flats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/flats?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "buildings",
+                "1",
+                "flats"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "All flats across all floors of this building."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Building Rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/rooms?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "buildings",
+                "1",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "disabled": true
+                },
+                {
+                  "key": "room_type",
+                  "value": "bedroom",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "All rooms directly attached to this building (room-based structures)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Building Renters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/renters?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "buildings",
+                "1",
+                "renters"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "All renters assigned to any unit in this building."
+          },
+          "response": []
+        }
+      ],
+      "description": "All building-related v1 endpoints including nested floors, flats, rooms and renters."
+    },
+    {
+      "name": "v1 — Floors",
+      "item": [
+        {
+          "name": "List Floors",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/floors?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "floors"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "building_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all floors. Filter by building_id or status."
+          },
+          "response": [
+            {
+              "name": "List Floors",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/floors?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "floors"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "building_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "active",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 13:46:26 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "503"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=FvdbtkPJWyi5YBKqNYpkVLxmTxUdKqnPKs5s%2FWtUSyqOzQE10kPZUSZaR6Oxnu0N2ES0SWB8B%2BFmhoptSr5zg07ipV8uK1Vio00T%2BzaDkh92GUvtgH4%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df529b10bffe215-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 5,\n                \"tenant_id\": 1,\n                \"building_id\": 7,\n                \"floor_number\": 2,\n                \"name\": \"First Floor\",\n                \"description\": \"First Floor\",\n                \"status\": \"active\",\n                \"rented_as_whole\": false,\n                \"rent_amount\": null,\n                \"rent_period\": null,\n                \"images\": null,\n                \"videos\": null,\n                \"created_at\": \"2025-11-30T17:59:58.000000Z\",\n                \"updated_at\": \"2025-11-30T17:59:58.000000Z\",\n                \"deleted_at\": null,\n                \"flats_count\": 0,\n                \"building\": {\n                    \"id\": 7,\n                    \"name\": \"Gulshan e Kareem\",\n                    \"address\": \"2311/9 Mohallah Shanasaaz O/S Bohar Gate\"\n                }\n            },\n            {\n                \"id\": 4,\n                \"tenant_id\": 1,\n                \"building_id\": 7,\n                \"floor_number\": 1,\n                \"name\": \"Ground Floor\",\n                \"description\": \"Ground Floor\",\n                \"status\": \"active\",\n                \"rented_as_whole\": false,\n                \"rent_amount\": null,\n                \"rent_period\": null,\n                \"images\": null,\n                \"videos\": null,\n                \"created_at\": \"2025-11-30T17:59:46.000000Z\",\n                \"updated_at\": \"2025-11-30T17:59:46.000000Z\",\n                \"deleted_at\": null,\n                \"flats_count\": 1,\n                \"building\": {\n                    \"id\": 7,\n                    \"name\": \"Gulshan e Kareem\",\n                    \"address\": \"2311/9 Mohallah Shanasaaz O/S Bohar Gate\"\n                }\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/api/v1/floors?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/floors?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/floors?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/floors\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 2,\n        \"total\": 2\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Floor",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/floors/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "floors",
+                "1"
+              ]
+            },
+            "description": "Get a single floor with its building and flats."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/floors/5",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "floors",
+                    "5"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:25:31 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "287"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Tf0TiaR99jUBwpqLdcs8vjsdzDATe4CahZoyf8GCz4szL7aIAGwZpBvdJHfmLhs8cu87DwEQucay0cB96%2BX9lb58lymRC6A8tFp9tZodlcAut8TxCQA%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df562f0fa3ee27d-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"tenant_id\": 1,\n        \"building_id\": 7,\n        \"floor_number\": 2,\n        \"name\": \"First Floor\",\n        \"description\": \"First Floor\",\n        \"status\": \"active\",\n        \"rented_as_whole\": false,\n        \"rent_amount\": null,\n        \"rent_period\": null,\n        \"images\": null,\n        \"videos\": null,\n        \"created_at\": \"2025-11-30T17:59:58.000000Z\",\n        \"updated_at\": \"2025-11-30T17:59:58.000000Z\",\n        \"deleted_at\": null,\n        \"building\": {\n            \"id\": 7,\n            \"name\": \"Gulshan e Kareem\",\n            \"address\": \"2311/9 Mohallah Shanasaaz O/S Bohar Gate\"\n        },\n        \"flats\": []\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Floor Flats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/floors/1/flats?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "floors",
+                "1",
+                "flats"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "All flats on a specific floor."
+          },
+          "response": []
+        }
+      ],
+      "description": "Floor listing and nested flats."
+    },
+    {
+      "name": "v1 — Flats",
+      "item": [
+        {
+          "name": "List Flats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "flats"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "building_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "floor_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all flats. Filter by building_id, floor_id or status."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/flats?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "flats"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "building_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "floor_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "available",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:28:16 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "653"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=YmWxDYNq9gcH3ejUeNpyaLoAe1Mq8kjVtHIduuAxj%2BnioaofKsdWqTT55qD0WVJ7GJlnRbsOdlgTBPkOMtdLOdVeaymey1r8IVE%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df566f7bfbfc8e1-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 3,\n                \"tenant_id\": 1,\n                \"floor_id\": 4,\n                \"flat_number\": \"1011\",\n                \"name\": \"ASAD\",\n                \"bedrooms\": 2,\n                \"bathrooms\": 3,\n                \"area_sqft\": \"120.00\",\n                \"area_unit\": \"sqft\",\n                \"rent_amount\": \"200.00\",\n                \"status\": \"available\",\n                \"rented_as_whole\": false,\n                \"images\": [\n                    \"uploads/3d06ed6f194cbb41ea351818ed4dd13d/flats/KIFKteGIEzc4uwB5P8FZcaWz4Q6v1xT89SGrIY3k.png\",\n                    \"uploads/e58d203f3a9bad6956b87e95f29efd9a/flats/1ly9FWsax6RMr2doQ9iuCIMa1oeLKkJVTpIm4BKA.png\"\n                ],\n                \"videos\": null,\n                \"description\": \"Room 101\",\n                \"created_at\": \"2025-11-30T18:01:19.000000Z\",\n                \"updated_at\": \"2025-12-08T18:49:08.000000Z\",\n                \"deleted_at\": null,\n                \"rooms_count\": 1,\n                \"renters_count\": 1,\n                \"floor\": {\n                    \"id\": 4,\n                    \"floor_number\": 1,\n                    \"name\": \"Ground Floor\",\n                    \"building_id\": 7,\n                    \"building\": {\n                        \"id\": 7,\n                        \"name\": \"Gulshan e Kareem\"\n                    }\n                }\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/api/v1/flats?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/flats?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/flats?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/flats\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 1,\n        \"total\": 1\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Flat",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "flats",
+                "1"
+              ]
+            },
+            "description": "Get flat with rooms, facilities and renters."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/flats/3",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "flats",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:30:56 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "657"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=HKzg4M%2FuaDL%2BnDbyfQpAwXopOIZGOzfw5396EpF92wnbDLFq5lvF5WaOMXOrCQDgG0YD8zi8%2FBLJbCgnZPjlJID0BHA4UI83YA5KMaON0i%2FYJfBe978%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df56ae27809e20c-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 3,\n        \"tenant_id\": 1,\n        \"floor_id\": 4,\n        \"flat_number\": \"1011\",\n        \"name\": \"ASAD\",\n        \"bedrooms\": 2,\n        \"bathrooms\": 3,\n        \"area_sqft\": \"120.00\",\n        \"area_unit\": \"sqft\",\n        \"rent_amount\": \"200.00\",\n        \"status\": \"available\",\n        \"rented_as_whole\": false,\n        \"images\": [\n            \"uploads/3d06ed6f194cbb41ea351818ed4dd13d/flats/KIFKteGIEzc4uwB5P8FZcaWz4Q6v1xT89SGrIY3k.png\",\n            \"uploads/e58d203f3a9bad6956b87e95f29efd9a/flats/1ly9FWsax6RMr2doQ9iuCIMa1oeLKkJVTpIm4BKA.png\"\n        ],\n        \"videos\": null,\n        \"description\": \"Room 101\",\n        \"created_at\": \"2025-11-30T18:01:19.000000Z\",\n        \"updated_at\": \"2025-12-08T18:49:08.000000Z\",\n        \"deleted_at\": null,\n        \"floor\": {\n            \"id\": 4,\n            \"floor_number\": 1,\n            \"name\": \"Ground Floor\",\n            \"building_id\": 7,\n            \"building\": {\n                \"id\": 7,\n                \"name\": \"Gulshan e Kareem\",\n                \"address\": \"2311/9 Mohallah Shanasaaz O/S Bohar Gate\"\n            }\n        },\n        \"rooms\": [\n            {\n                \"id\": 3,\n                \"tenant_id\": 1,\n                \"flat_id\": 3,\n                \"building_id\": null,\n                \"name\": \"1\",\n                \"room_type\": \"kitchen\",\n                \"area_sqft\": \"1.00\",\n                \"rent_amount\": null,\n                \"status\": \"available\",\n                \"max_occupants\": null,\n                \"current_occupants\": 0,\n                \"amenities\": null,\n                \"description\": \"1\",\n                \"images\": null,\n                \"videos\": null,\n                \"created_at\": \"2025-12-09T05:26:09.000000Z\",\n                \"updated_at\": \"2025-12-09T05:26:09.000000Z\",\n                \"deleted_at\": null\n            }\n        ],\n        \"facilities\": [],\n        \"renters\": [\n            {\n                \"id\": 1,\n                \"flat_id\": 3,\n                \"name\": \"A\",\n                \"email\": \"asad@asad.com\",\n                \"phone\": \"123123123\",\n                \"status\": \"active\"\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Flat Rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1/rooms?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "flats",
+                "1",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "disabled": true
+                },
+                {
+                  "key": "room_type",
+                  "value": "bedroom",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "All rooms inside a flat."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Flat Facilities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1/facilities",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "flats",
+                "1",
+                "facilities"
+              ]
+            },
+            "description": "Facilities assigned to a specific flat."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Flat Renters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1/renters?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "flats",
+                "1",
+                "renters"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                }
+              ]
+            },
+            "description": "Renters currently assigned to a flat."
+          },
+          "response": []
+        }
+      ],
+      "description": "Flat listing with nested rooms, facilities and renters."
+    },
+    {
+      "name": "v1 — Rooms",
+      "item": [
+        {
+          "name": "List Rooms",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rooms?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "building_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "flat_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "floor_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "available",
+                  "disabled": true
+                },
+                {
+                  "key": "room_type",
+                  "value": "bedroom",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all rooms with optional filters."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/rooms?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "rooms"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "building_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "flat_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "floor_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "available",
+                      "disabled": true
+                    },
+                    {
+                      "key": "room_type",
+                      "value": "bedroom",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:40:08 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "473"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=5KGxa4m%2BQQyREr7abZBR6Zyljkj8ToQhs7Bm1SmkjF0dxKMpe5TePSHMKCuPno1msfMq08cOvtM7zyFFUqP75y9pQ5voPmbqaS6VqiByoQjRdDwDiAE%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df5785e1daae16b-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 3,\n                \"tenant_id\": 1,\n                \"flat_id\": 3,\n                \"building_id\": null,\n                \"name\": \"1\",\n                \"room_type\": \"kitchen\",\n                \"area_sqft\": \"1.00\",\n                \"rent_amount\": null,\n                \"status\": \"available\",\n                \"max_occupants\": null,\n                \"current_occupants\": 0,\n                \"amenities\": null,\n                \"description\": \"1\",\n                \"images\": null,\n                \"videos\": null,\n                \"created_at\": \"2025-12-09T05:26:09.000000Z\",\n                \"updated_at\": \"2025-12-09T05:26:09.000000Z\",\n                \"deleted_at\": null,\n                \"flat\": {\n                    \"id\": 3,\n                    \"flat_number\": \"1011\",\n                    \"floor_id\": 4,\n                    \"floor\": {\n                        \"id\": 4,\n                        \"floor_number\": 1,\n                        \"building_id\": 7,\n                        \"building\": {\n                            \"id\": 7,\n                            \"name\": \"Gulshan e Kareem\"\n                        }\n                    }\n                },\n                \"building\": null\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/api/v1/rooms?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/rooms?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/rooms?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/rooms\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 1,\n        \"total\": 1\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Room",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rooms/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "rooms",
+                "1"
+              ]
+            },
+            "description": "Get a single room with parent flat/building context."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/rooms/3",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "rooms",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:42:41 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "481"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=XE9aJacu1qX%2BQgYjOfR4S568%2FjgHCJQsfdtC4y5QYp85IxLrrvGvqRrKd2L2lgpUZyAygAnn0afrzOaUeNo2dHdSILefVYPQPBj%2BYIZOt0VXthPzmGE%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df57c1ad877e1d1-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 3,\n                \"tenant_id\": 1,\n                \"flat_id\": 3,\n                \"building_id\": null,\n                \"name\": \"1\",\n                \"room_type\": \"kitchen\",\n                \"area_sqft\": \"1.00\",\n                \"rent_amount\": null,\n                \"status\": \"available\",\n                \"max_occupants\": null,\n                \"current_occupants\": 0,\n                \"amenities\": null,\n                \"description\": \"1\",\n                \"images\": null,\n                \"videos\": null,\n                \"created_at\": \"2025-12-09T05:26:09.000000Z\",\n                \"updated_at\": \"2025-12-09T05:26:09.000000Z\",\n                \"deleted_at\": null,\n                \"flat\": {\n                    \"id\": 3,\n                    \"flat_number\": \"1011\",\n                    \"floor_id\": 4,\n                    \"floor\": {\n                        \"id\": 4,\n                        \"floor_number\": 1,\n                        \"building_id\": 7,\n                        \"building\": {\n                            \"id\": 7,\n                            \"name\": \"Gulshan e Kareem\"\n                        }\n                    }\n                },\n                \"building\": null\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/public/api/v1/rooms?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/public/api/v1/rooms?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/public/api/v1/rooms?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/public/api/v1/rooms\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 1,\n        \"total\": 1\n    }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Room listing across the property."
+    },
+    {
+      "name": "v1 — Complaints",
+      "item": [
+        {
+          "name": "List Complaints",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/complaints?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "complaints"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "status",
+                  "value": "open",
+                  "description": "open | in_progress | resolved | closed",
+                  "disabled": true
+                },
+                {
+                  "key": "priority",
+                  "value": "high",
+                  "disabled": true
+                },
+                {
+                  "key": "flat_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "room_id",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List complaints for the current tenant. Renters only see their own."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Complaint",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/complaints/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "complaints",
+                "1"
+              ]
+            },
+            "description": "Get a single complaint with location context."
+          },
+          "response": []
+        }
+      ],
+      "description": "Tenant complaints. Renters see only their own."
+    },
+    {
+      "name": "v1 — Facilities",
+      "item": [
+        {
+          "name": "List Facilities",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/facilities?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "facilities"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Search by facility name",
+                  "disabled": true
+                },
+                {
+                  "key": "is_default",
+                  "value": "1",
+                  "description": "1 = default only, 0 = custom only",
+                  "disabled": true
+                },
+                {
+                  "key": "flat_id",
+                  "value": "1",
+                  "description": "Facilities assigned to a flat",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all facilities for the current tenant."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/facilities?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "facilities"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Search by facility name",
+                      "disabled": true
+                    },
+                    {
+                      "key": "is_default",
+                      "value": "1",
+                      "description": "1 = default only, 0 = custom only",
+                      "disabled": true
+                    },
+                    {
+                      "key": "flat_id",
+                      "value": "1",
+                      "description": "Facilities assigned to a flat",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:46:37 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "604"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=k7X8qg3JmAw7KRQn3wJ4CyBY8kE%2Fm1lsN4PStDan7ypCMEK3BzVvqxrAIrxzFyylEnlCLbi9r90Z0yoAXAHtphY2ifPrxtxFPpL3of6whZqtuBaz\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df581db2918a611-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 2,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Swimming Pool\",\n                \"description\": \"Community swimming pool\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 3,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Gym\",\n                \"description\": \"Fitness center with modern equipment\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 4,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Parking\",\n                \"description\": \"Dedicated parking space\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 5,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Elevator\",\n                \"description\": \"Building elevator access\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 6,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Security\",\n                \"description\": \"24/7 security service\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 7,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Garden\",\n                \"description\": \"Community garden area\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 8,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Playground\",\n                \"description\": \"Children's play area\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 9,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Generator\",\n                \"description\": \"Backup power supply\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 10,\n                \"tenant_id\": 1,\n                \"facility_name\": \"Water Supply\",\n                \"description\": \"Continuous water supply\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n            },\n            {\n                \"id\": 11,\n                \"tenant_id\": 1,\n                \"facility_name\": \"CCTV\",\n                \"description\": \"Video surveillance system\",\n                \"is_default\": true,\n                \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n                \"updated_at\": \"2025-12-09T16:43:45.000000Z\"\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/api/v1/facilities?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/facilities?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/facilities?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/facilities\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 10,\n        \"total\": 10\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Facility",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/facilities/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "facilities",
+                "1"
+              ]
+            },
+            "description": "Get a single facility."
+          },
+          "response": [
+            {
+              "name": "Get Facility",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/facilities/3",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "facilities",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:48:31 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "165"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=FXWcs8cRqRYtYe%2BW81dY20%2FhWfoQNJ6BWOqBBFsQ0RqbbX7XVE0TTxaOQu6Y6369AxMcGsV6xqunBVvmK%2Fvc8u1rd%2FGa7871dy1Sv%2BnWE8zHEaP3j8c%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df584a9ede12115-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 2,\n        \"tenant_id\": 1,\n        \"facility_name\": \"Swimming Pool\",\n        \"description\": \"Community swimming pool\",\n        \"is_default\": true,\n        \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n        \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n    }\n}"
+            },
+            {
+              "name": "Get Facility",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/facilities/3",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "facilities",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:48:31 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "165"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=FXWcs8cRqRYtYe%2BW81dY20%2FhWfoQNJ6BWOqBBFsQ0RqbbX7XVE0TTxaOQu6Y6369AxMcGsV6xqunBVvmK%2Fvc8u1rd%2FGa7871dy1Sv%2BnWE8zHEaP3j8c%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df584a9ede12115-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 2,\n        \"tenant_id\": 1,\n        \"facility_name\": \"Swimming Pool\",\n        \"description\": \"Community swimming pool\",\n        \"is_default\": true,\n        \"created_at\": \"2025-12-08T13:10:27.000000Z\",\n        \"updated_at\": \"2025-12-08T13:10:27.000000Z\"\n    }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Facilities catalog for the tenant."
+    },
+    {
+      "name": "v1 — Renters",
+      "item": [
+        {
+          "name": "List Renters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/renters?per_page=15",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "renters"
+              ],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Filter by name or email",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "approved",
+                  "description": "pending | approved | rejected",
+                  "disabled": true
+                },
+                {
+                  "key": "building_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "floor_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "flat_id",
+                  "value": "1",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "List all renters with optional filters."
+          },
+          "response": [
+            {
+              "name": "List Renters",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/renters?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "renters"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Filter by name or email",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "approved",
+                      "description": "pending | approved | rejected",
+                      "disabled": true
+                    },
+                    {
+                      "key": "building_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "floor_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "flat_id",
+                      "value": "1",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:52:24 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "500"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ir384vb%2Fgncck%2F3xwuXy52%2BIXgGo7x3e0UVX27A34UoN%2F4TQ0DVOQKvLiQfTr4MrZJ4iyLxjhAcPeAO0HzFFxgQF2b9brVXWxbMEDw61KgCBz2h6K8c%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df58a53ffca811e-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 11,\n                \"tenant_id\": 1,\n                \"name\": \"A\",\n                \"email\": \"a@a.com\",\n                \"subdomain\": null,\n                \"database\": null,\n                \"email_verified_at\": null,\n                \"two_factor_confirmed_at\": null,\n                \"current_team_id\": null,\n                \"profile_photo_path\": null,\n                \"created_at\": \"2026-03-09T01:02:32.000000Z\",\n                \"updated_at\": \"2026-03-09T01:02:32.000000Z\",\n                \"profile_photo_url\": \"https://ui-avatars.com/api/?name=A&color=7F9CF5&background=EBF4FF\",\n                \"renter_information\": {\n                    \"id\": 1,\n                    \"user_id\": 11,\n                    \"phone_mobile\": null,\n                    \"application_status\": \"pending\",\n                    \"flat_id\": null,\n                    \"floor_id\": null,\n                    \"building_id\": null,\n                    \"flat\": null,\n                    \"floor\": null,\n                    \"building\": null\n                }\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/api/v1/renters?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/renters?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/renters?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/renters\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 1,\n        \"total\": 1\n    }\n}"
+            },
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/renters?per_page=15",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "renters"
+                  ],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "description": "Filter by name or email",
+                      "disabled": true
+                    },
+                    {
+                      "key": "status",
+                      "value": "approved",
+                      "description": "pending | approved | rejected",
+                      "disabled": true
+                    },
+                    {
+                      "key": "building_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "floor_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "flat_id",
+                      "value": "1",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:52:24 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "500"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=ir384vb%2Fgncck%2F3xwuXy52%2BIXgGo7x3e0UVX27A34UoN%2F4TQ0DVOQKvLiQfTr4MrZJ4iyLxjhAcPeAO0HzFFxgQF2b9brVXWxbMEDw61KgCBz2h6K8c%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df58a53ffca811e-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 11,\n                \"tenant_id\": 1,\n                \"name\": \"A\",\n                \"email\": \"a@a.com\",\n                \"subdomain\": null,\n                \"database\": null,\n                \"email_verified_at\": null,\n                \"two_factor_confirmed_at\": null,\n                \"current_team_id\": null,\n                \"profile_photo_path\": null,\n                \"created_at\": \"2026-03-09T01:02:32.000000Z\",\n                \"updated_at\": \"2026-03-09T01:02:32.000000Z\",\n                \"profile_photo_url\": \"https://ui-avatars.com/api/?name=A&color=7F9CF5&background=EBF4FF\",\n                \"renter_information\": {\n                    \"id\": 1,\n                    \"user_id\": 11,\n                    \"phone_mobile\": null,\n                    \"application_status\": \"pending\",\n                    \"flat_id\": null,\n                    \"floor_id\": null,\n                    \"building_id\": null,\n                    \"flat\": null,\n                    \"floor\": null,\n                    \"building\": null\n                }\n            }\n        ],\n        \"first_page_url\": \"https://leasio.app/api/v1/renters?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"https://leasio.app/api/v1/renters?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"https://leasio.app/api/v1/renters?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"https://leasio.app/api/v1/renters\",\n        \"per_page\": 15,\n        \"prev_page_url\": null,\n        \"to\": 1,\n        \"total\": 1\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Renter",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/renters/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "renters",
+                "1"
+              ]
+            },
+            "description": "Get a renter's full profile including renter information and assignment."
+          },
+          "response": [
+            {
+              "name": "200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/api/v1/renters/11",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "renters",
+                    "11"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": ":status",
+                  "value": 200
+                },
+                {
+                  "key": "date",
+                  "value": "Fri, 20 Mar 2026 14:55:21 GMT"
+                },
+                {
+                  "key": "content-type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "content-length",
+                  "value": "795"
+                },
+                {
+                  "key": "cache-control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "access-control-allow-origin",
+                  "value": "*"
+                },
+                {
+                  "key": "vary",
+                  "value": "Authorization,Accept-Encoding,User-Agent"
+                },
+                {
+                  "key": "content-encoding",
+                  "value": "gzip"
+                },
+                {
+                  "key": "server",
+                  "value": "cloudflare"
+                },
+                {
+                  "key": "cf-cache-status",
+                  "value": "DYNAMIC"
+                },
+                {
+                  "key": "nel",
+                  "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+                },
+                {
+                  "key": "report-to",
+                  "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=WdGL8DOgOxGzrEoVVexh0%2FqJMrpHis6ESjzIx10391dzQ4GpNXBCLvmrdS%2FmjRBj%2FK7v2vWSgW0bJbgxSz3RHi9Qwq0yluJkUc1tDDhsgsD4WEXObpY%3D\"}]}"
+                },
+                {
+                  "key": "cf-ray",
+                  "value": "9df58ea57ccd8a1c-MRS"
+                },
+                {
+                  "key": "alt-svc",
+                  "value": "h3=\":443\"; ma=86400"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 11,\n        \"tenant_id\": 1,\n        \"name\": \"A\",\n        \"email\": \"a@a.com\",\n        \"subdomain\": null,\n        \"database\": null,\n        \"email_verified_at\": null,\n        \"two_factor_confirmed_at\": null,\n        \"current_team_id\": null,\n        \"profile_photo_path\": null,\n        \"created_at\": \"2026-03-09T01:02:32.000000Z\",\n        \"updated_at\": \"2026-03-09T01:02:32.000000Z\",\n        \"profile_photo_url\": \"https://ui-avatars.com/api/?name=A&color=7F9CF5&background=EBF4FF\",\n        \"renter_information\": {\n            \"id\": 1,\n            \"user_id\": 11,\n            \"tenant_id\": 1,\n            \"phone_mobile\": null,\n            \"phone_work\": null,\n            \"phone_emergency\": null,\n            \"date_of_birth\": null,\n            \"national_id\": null,\n            \"nationality\": null,\n            \"marital_status\": null,\n            \"number_of_occupants\": 1,\n            \"has_pets\": false,\n            \"pets_description\": null,\n            \"current_address\": null,\n            \"current_city\": null,\n            \"current_state\": null,\n            \"current_postal_code\": null,\n            \"current_country\": null,\n            \"current_residence_since\": null,\n            \"current_monthly_rent\": null,\n            \"current_landlord_name\": null,\n            \"current_landlord_phone\": null,\n            \"reason_for_leaving\": null,\n            \"previous_address\": null,\n            \"previous_city\": null,\n            \"previous_state\": null,\n            \"previous_postal_code\": null,\n            \"previous_country\": null,\n            \"previous_residence_from\": null,\n            \"previous_residence_to\": null,\n            \"employment_status\": null,\n            \"employer_name\": null,\n            \"employer_phone\": null,\n            \"employer_address\": null,\n            \"job_title\": null,\n            \"supervisor_name\": null,\n            \"monthly_income\": null,\n            \"employment_start_date\": null,\n            \"other_income_sources\": null,\n            \"other_income_amount\": null,\n            \"emergency_contact_name\": null,\n            \"emergency_contact_relationship\": null,\n            \"emergency_contact_phone\": null,\n            \"emergency_contact_address\": null,\n            \"references\": null,\n            \"vehicles\": null,\n            \"bank_name\": null,\n            \"bank_account_type\": null,\n            \"background_check_consent\": false,\n            \"credit_check_consent\": false,\n            \"id_document_path\": null,\n            \"income_proof_path\": null,\n            \"employment_letter_path\": null,\n            \"special_requirements\": null,\n            \"notes\": null,\n            \"flat_id\": null,\n            \"floor_id\": null,\n            \"building_id\": null,\n            \"application_status\": \"pending\",\n            \"application_date\": \"2026-03-09T01:02:32.000000Z\",\n            \"approved_at\": null,\n            \"approved_by\": null,\n            \"created_at\": \"2026-03-09T01:02:32.000000Z\",\n            \"updated_at\": \"2026-03-09T01:02:32.000000Z\",\n            \"deleted_at\": null,\n            \"flat\": null,\n            \"floor\": null,\n            \"building\": null\n        },\n        \"roles\": [\n            {\n                \"id\": 2,\n                \"name\": \"Renter\",\n                \"pivot\": {\n                    \"model_type\": \"App\\\\Models\\\\User\",\n                    \"model_id\": 11,\n                    \"role_id\": 2,\n                    \"tenant_id\": 1\n                }\n            }\n        ]\n    }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "List and view renters (users with Renter role)."
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost"
+    },
+    {
+      "key": "email",
+      "value": "admin@example.com"
+    },
+    {
+      "key": "password",
+      "value": "password"
+    },
+    {
+      "key": "tenant_name",
+      "value": "admin"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

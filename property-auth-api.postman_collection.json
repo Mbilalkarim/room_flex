@@ -1,0 +1,520 @@
+{
+  "info": {
+    "name": "Property SaaS API",
+    "description": "Full API collection — Auth + v1 Property Resources (buildings, floors, flats, rooms, complaints, facilities, renters).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "4f7b0d16-1f6f-4bf8-a3ec-9b7c0c2ad9b2"
+  },
+  "variable": [
+    { "key": "base_url",    "value": "http://localhost" },
+    { "key": "email",       "value": "admin@example.com" },
+    { "key": "password",    "value": "password" },
+    { "key": "tenant_name", "value": "admin" },
+    { "key": "token",       "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Accept",       "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\",\n  \"tenant_name\": \"{{tenant_name}}\",\n  \"device_name\": \"postman\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Tenant-aware login. Stores token automatically."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.token) {",
+                  "  pm.collectionVariables.set('token', json.data.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept",        "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "logout"]
+            },
+            "description": "Revoke current Sanctum token."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept",        "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "auth", "me"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Buildings",
+      "description": "All building-related v1 endpoints including nested floors, flats, rooms and renters.",
+      "item": [
+        {
+          "name": "List Buildings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buildings"],
+              "query": [
+                { "key": "per_page",       "value": "15",          "description": "Items per page (default 15)" },
+                { "key": "search",         "value": "",            "description": "Filter by name or address", "disabled": true },
+                { "key": "status",         "value": "active",      "description": "active | inactive",         "disabled": true },
+                { "key": "property_type",  "value": "residential", "description": "e.g. residential, commercial", "disabled": true },
+                { "key": "structure_type", "value": "multi_unit",  "description": "single_unit | multi_unit | room_based", "disabled": true }
+              ]
+            },
+            "description": "List all buildings for the current tenant with optional filters."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Building",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buildings", "1"]
+            },
+            "description": "Get a single building with floor count and occupancy stats."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Building Floors",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/floors?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buildings", "1", "floors"],
+              "query": [
+                { "key": "per_page", "value": "15" },
+                { "key": "status",   "value": "active", "disabled": true }
+              ]
+            },
+            "description": "All floors that belong to this building."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Building Flats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/flats?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buildings", "1", "flats"],
+              "query": [
+                { "key": "per_page", "value": "15" },
+                { "key": "status",   "value": "available", "disabled": true }
+              ]
+            },
+            "description": "All flats across all floors of this building."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Building Rooms",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/rooms?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buildings", "1", "rooms"],
+              "query": [
+                { "key": "per_page",   "value": "15" },
+                { "key": "status",     "value": "available", "disabled": true },
+                { "key": "room_type",  "value": "bedroom",   "disabled": true }
+              ]
+            },
+            "description": "All rooms directly attached to this building (room-based structures)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Building Renters",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/buildings/1/renters?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "buildings", "1", "renters"],
+              "query": [
+                { "key": "per_page", "value": "15" }
+              ]
+            },
+            "description": "All renters assigned to any unit in this building."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Floors",
+      "description": "Floor listing and nested flats.",
+      "item": [
+        {
+          "name": "List Floors",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/floors?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "floors"],
+              "query": [
+                { "key": "per_page",    "value": "15" },
+                { "key": "building_id", "value": "1",      "disabled": true },
+                { "key": "status",      "value": "active", "disabled": true }
+              ]
+            },
+            "description": "List all floors. Filter by building_id or status."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Floor",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/floors/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "floors", "1"]
+            },
+            "description": "Get a single floor with its building and flats."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Floor Flats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/floors/1/flats?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "floors", "1", "flats"],
+              "query": [
+                { "key": "per_page", "value": "15" },
+                { "key": "status",   "value": "available", "disabled": true }
+              ]
+            },
+            "description": "All flats on a specific floor."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Flats",
+      "description": "Flat listing with nested rooms, facilities and renters.",
+      "item": [
+        {
+          "name": "List Flats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "flats"],
+              "query": [
+                { "key": "per_page",    "value": "15" },
+                { "key": "building_id", "value": "1",         "disabled": true },
+                { "key": "floor_id",    "value": "1",         "disabled": true },
+                { "key": "status",      "value": "available", "disabled": true }
+              ]
+            },
+            "description": "List all flats. Filter by building_id, floor_id or status."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Flat",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "flats", "1"]
+            },
+            "description": "Get flat with rooms, facilities and renters."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Flat Rooms",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1/rooms?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "flats", "1", "rooms"],
+              "query": [
+                { "key": "per_page",  "value": "15" },
+                { "key": "status",    "value": "available", "disabled": true },
+                { "key": "room_type", "value": "bedroom",   "disabled": true }
+              ]
+            },
+            "description": "All rooms inside a flat."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Flat Facilities",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1/facilities",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "flats", "1", "facilities"]
+            },
+            "description": "Facilities assigned to a specific flat."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Flat Renters",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/flats/1/renters?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "flats", "1", "renters"],
+              "query": [
+                { "key": "per_page", "value": "15" }
+              ]
+            },
+            "description": "Renters currently assigned to a flat."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Rooms",
+      "description": "Room listing across the property.",
+      "item": [
+        {
+          "name": "List Rooms",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rooms?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "rooms"],
+              "query": [
+                { "key": "per_page",    "value": "15" },
+                { "key": "building_id", "value": "1",         "disabled": true },
+                { "key": "flat_id",     "value": "1",         "disabled": true },
+                { "key": "floor_id",    "value": "1",         "disabled": true },
+                { "key": "status",      "value": "available", "disabled": true },
+                { "key": "room_type",   "value": "bedroom",   "disabled": true }
+              ]
+            },
+            "description": "List all rooms with optional filters."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Room",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/rooms/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "rooms", "1"]
+            },
+            "description": "Get a single room with parent flat/building context."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Complaints",
+      "description": "Tenant complaints. Renters see only their own.",
+      "item": [
+        {
+          "name": "List Complaints",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/complaints?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "complaints"],
+              "query": [
+                { "key": "per_page", "value": "15" },
+                { "key": "status",   "value": "open",     "description": "open | in_progress | resolved | closed", "disabled": true },
+                { "key": "priority", "value": "high",     "disabled": true },
+                { "key": "flat_id",  "value": "1",        "disabled": true },
+                { "key": "room_id",  "value": "1",        "disabled": true }
+              ]
+            },
+            "description": "List complaints for the current tenant. Renters only see their own."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Complaint",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/complaints/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "complaints", "1"]
+            },
+            "description": "Get a single complaint with location context."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Facilities",
+      "description": "Facilities catalog for the tenant.",
+      "item": [
+        {
+          "name": "List Facilities",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/facilities?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "facilities"],
+              "query": [
+                { "key": "per_page",   "value": "15" },
+                { "key": "search",     "value": "",  "description": "Search by facility name", "disabled": true },
+                { "key": "is_default", "value": "1", "description": "1 = default only, 0 = custom only", "disabled": true },
+                { "key": "flat_id",    "value": "1", "description": "Facilities assigned to a flat", "disabled": true }
+              ]
+            },
+            "description": "List all facilities for the current tenant."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Facility",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/facilities/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "facilities", "1"]
+            },
+            "description": "Get a single facility."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "v1 — Renters",
+      "description": "List and view renters (users with Renter role).",
+      "item": [
+        {
+          "name": "List Renters",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/renters?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "renters"],
+              "query": [
+                { "key": "per_page",    "value": "15" },
+                { "key": "search",      "value": "",          "description": "Filter by name or email", "disabled": true },
+                { "key": "status",      "value": "approved",  "description": "pending | approved | rejected", "disabled": true },
+                { "key": "building_id", "value": "1",         "disabled": true },
+                { "key": "floor_id",    "value": "1",         "disabled": true },
+                { "key": "flat_id",     "value": "1",         "disabled": true }
+              ]
+            },
+            "description": "List all renters with optional filters."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Renter",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/api/v1/renters/1",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "renters", "1"]
+            },
+            "description": "Get a renter's full profile including renter information and assignment."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
